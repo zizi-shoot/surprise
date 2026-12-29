@@ -193,7 +193,7 @@ video {
   position: absolute;
   inset: -32px;
   z-index: -1;
-  background: url("assets/otters.webp?v=2") center / cover;
+  background: url("assets/otters.webp?v=3") center / cover;
   filter: blur(26px) brightness(.46);
 }
 #gift img { width: 100%; height: 100%; object-fit: contain; display: block }
