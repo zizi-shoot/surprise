@@ -196,7 +196,14 @@ video {
   background: url("assets/otters.webp?v=3") center / cover;
   filter: blur(26px) brightness(.46);
 }
-#gift img { width: 100%; height: 100%; object-fit: contain; display: block }
+#gift picture, #gift img { display: block; width: 100%; height: 100% }
+#gift img { object-fit: contain }
+
+@media (max-aspect-ratio: 5/8) {
+  #gift { padding: 0 }
+  #gift::before { content: none }
+  #gift img { object-fit: cover; object-position: 50% 34% }
+}
 
 @media (max-aspect-ratio: 1/1) {
   main { background-image: url("assets/winter-tall.webp") }
@@ -220,6 +227,39 @@ video {
   #open { top: 86% }
   #movie { padding: 0 }
   video { width: 121cqh; max-width: 92cqw }
+}
+
+/* Safari can show the scrolling document behind its translucent bars.
+   Keep the interactive part at 100dvh and extend only the artwork. */
+@media (max-aspect-ratio: 5/8) and (display-mode: browser) {
+  @supports (-webkit-touch-callout: none) {
+    html {
+      scroll-snap-type: y mandatory;
+      background: #051654;
+    }
+
+    body {
+      /* Match the tall illustration, with one third of the extra space above. */
+      --extra: clamp(0px, 100vw * 2224 / 962 - 100dvh, 44vw);
+      --sky: calc(var(--extra) * .34);
+      --snow: calc(var(--extra) - var(--sky));
+      padding-block: var(--sky) var(--snow);
+      background: #051654 url("assets/winter-extended.webp") center / 100% 100% no-repeat;
+    }
+
+    main {
+      scroll-snap-align: start;
+      background: transparent;
+      overflow: visible;
+    }
+
+    #cover { overflow: hidden }
+    #movie { background: transparent }
+    #gift {
+      inset-block: calc(-1 * var(--sky)) calc(-1 * var(--snow));
+      height: auto;
+    }
+  }
 }
 
 @keyframes shine {

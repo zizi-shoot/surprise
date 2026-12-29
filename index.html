@@ -13,8 +13,8 @@
   <meta property="og:image" content="https://zizi-shoot.github.io/surprise/assets/preview.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='88' font-size='88'%3E🎄%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="assets/lobster.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="card.js"></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script defer src="card.js?v=4"></script>
 </head>
 <body>
   <main>
@@ -44,8 +44,11 @@
     </section>
 
     <section id="gift" aria-label="Подсказка" tabindex="-1" hidden>
-      <img src="assets/otters.webp?v=3" width="962" height="1634"
-           alt="Две выдры под знаком «Бибирево». Одна говорит «Не прое*ать», другая смотрит в телефон со значком чата.">
+      <picture>
+        <source media="(max-aspect-ratio: 5/8)" srcset="assets/otters-tall.webp" width="962" height="2224">
+        <img src="assets/otters.webp?v=3" width="962" height="1634"
+             alt="Две выдры под знаком «Бибирево». Одна говорит «Не прое*ать», другая смотрит в телефон со значком чата.">
+      </picture>
     </section>
   </main>
 </body>

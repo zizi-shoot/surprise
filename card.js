@@ -150,3 +150,7 @@ function restartAnimation() {
 window.addEventListener('resize', resize);
 reducedMotion.addEventListener('change', restartAnimation);
 resize();
+
+// Start between the illustrated margins, including when opening from a QR code.
+const card = document.querySelector('main');
+if (card.offsetTop > 0) card.scrollIntoView({ block: 'start', behavior: 'instant' });
