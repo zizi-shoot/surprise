@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#041554">
+  <title>Любимая, с Новым годом! 💖</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Пусть счастье в дом придёт, а всё плохое прочь уйдёт!!! 🎄">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Любимая, с Новым годом! 💖">
+  <meta property="og:description" content="Пусть счастье в дом придёт, а всё плохое прочь уйдёт!!! 🎄">
+  <meta property="og:image" content="https://zizi-shoot.github.io/surprise/assets/preview.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='88' font-size='88'%3E🎄%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="assets/lobster.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="card.js"></script>
+</head>
+<body>
+  <main>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <section id="cover" aria-labelledby="greeting">
+      <div class="decor" aria-hidden="true">❄️🎄✨🎅🏻✨🎄❄️</div>
+      <h1 id="greeting"><span>Любимая,</span> <span>с Новым годом</span></h1>
+      <div class="toast" aria-hidden="true">🥂🍾🎁</div>
+      <p class="verse">Пусть счастье в дом придёт,<br>А всё плохое прочь уйдёт!!!</p>
+      <div class="hearts" aria-hidden="true">💖<span>💖</span>💖</div>
+      <div class="snowman left" aria-hidden="true"></div>
+      <div class="snowman right" aria-hidden="true"></div>
+      <button id="open" class="action" type="button">
+        <span aria-hidden="true">👇</span> Открыть открытку <span aria-hidden="true">👇</span>
+      </button>
+    </section>
+
+    <section id="movie" aria-label="Видеопоздравление" hidden>
+      <video src="assets/greeting.mp4" playsinline controls preload="metadata"
+             width="854" height="480" aria-label="Видеопоздравление" tabindex="0"></video>
+      <div class="actions">
+        <button id="claim" class="action" type="button" hidden>
+          <span aria-hidden="true">🎁</span> Хочу подарок <span aria-hidden="true">🎁</span>
+        </button>
+        <p id="error" role="alert" hidden>Видео не загрузилось. Проверь подключение и обнови страницу.</p>
+      </div>
+    </section>
+
+    <section id="gift" aria-label="Подсказка" tabindex="-1" hidden>
+      <img src="assets/otters.webp" width="962" height="1634"
+           alt="Две выдры под знаком «Бибирево». Одна говорит «Не проебать», другая смотрит в телефон со значком чата.">
+    </section>
+  </main>
+</body>
+</html>

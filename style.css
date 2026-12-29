@@ -1,0 +1,236 @@
+@font-face {
+  font-family: Lobster;
+  src: url("assets/lobster.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Marck;
+  src: url("assets/marck.woff2") format("woff2");
+  font-display: swap;
+}
+
+* { box-sizing: border-box }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
+[hidden] { display: none !important }
+body { margin: 0; background: #051654; color: white; text-align: center }
+h1, p { margin: 0 }
+
+main {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 340px;
+  background: url("assets/winter.webp") center / 100% 100% no-repeat;
+  container-type: size;
+}
+
+section, canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+canvas { pointer-events: none }
+#cover { white-space: nowrap }
+#cover > * { position: absolute; left: 50%; translate: -50% -50% }
+
+.decor, .toast, .hearts {
+  font-size: min(2.5cqw, 4.3cqh);
+  filter: drop-shadow(0 2px 6px #030836);
+  display: flex;
+  align-items: center;
+  gap: .24em;
+}
+
+.decor { top: 14.5%; letter-spacing: .12em }
+h1 {
+  top: 33%;
+  font: normal min(7.7cqw, 11.7cqh)/1.04 Lobster, Georgia, serif;
+  filter: drop-shadow(0 .035em 0 #922800) drop-shadow(0 .06em .025em #230c2b)
+          drop-shadow(0 0 .11em #ffae3080);
+}
+
+h1 span {
+  display: block;
+  padding: .08em .12em;
+  background: linear-gradient(110deg, transparent 34%, #fffef2 42%, transparent 50%) 110% 0 / 300% 100%,
+              linear-gradient(#ffb72b 6%, #fffbd3 30%, #ffdf57 49%, #ffa122 55%, #ffe478 78%, #fff8cc);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: .008em #fff5a2;
+  animation: shine 5s ease-in-out infinite;
+}
+
+h1 span:first-child { font-size: .9em; margin-bottom: -.08em }
+h1 span:last-child { animation-delay: .18s }
+.toast { top: 51% }
+.toast::before, .toast::after {
+  content: "";
+  width: 3.2em;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ffdb7b);
+  box-shadow: 0 1px 5px -1px #ffae39;
+}
+.toast::after { transform: rotate(180deg) }
+
+.verse {
+  top: 61%;
+  font: normal min(3.1cqw, 4.8cqh)/1.15 Marck, Georgia, serif;
+  text-shadow: 0 2px 4px #010730, 0 0 12px #80abff;
+}
+
+.hearts { top: 71.5%; font-size: min(2cqw, 3.5cqh) }
+.hearts span { font-size: 1.25em; animation: beat 1.6s ease-in-out infinite }
+
+/* The two halves of the same transparent illustration face each other. */
+#cover .snowman {
+  width: min(28cqw, 41cqh);
+  aspect-ratio: 3 / 4;
+  bottom: 5%;
+  translate: 0;
+  background: url("assets/snowmen.webp") left / 200% 100% no-repeat;
+  filter: drop-shadow(0 8px 7px #082a7970);
+}
+
+#cover .left { left: 4% }
+#cover .right { left: auto; right: 4%; background-position: right }
+
+/* Eyelids are positioned relative to each half of the illustration. */
+.snowman::after {
+  content: "";
+  position: absolute;
+  top: 27%;
+  left: 42%;
+  width: 6.7%;
+  aspect-ratio: 1.12;
+  translate: -50% -50%;
+  rotate: -18deg;
+  background: radial-gradient(ellipse at 50% 95%, transparent 43%, #401a11 46% 52%, transparent 55%),
+              radial-gradient(#ffecdb 55%, #fff1e0e0 68%, transparent 73%);
+  opacity: 0;
+  animation: wink 5s infinite;
+}
+
+.right::after {
+  top: 28.5%;
+  left: 65%;
+  width: 8%;
+  rotate: 17deg;
+  animation-delay: 2.5s;
+}
+
+.action {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  padding: .8em 1.2em;
+  border: .13em solid #ffe488;
+  border-radius: 99px;
+  min-height: 46px;
+  background: linear-gradient(#ff7478 0%, #f92040 42%, #d20229 54%, #ae001c 100%);
+  box-shadow: inset 0 2px 0 #fff8, inset 0 -3px 4px #85091f, 0 4px 0 #9c4a0b,
+              0 9px 18px #09073180, 0 0 22px #ffc14c99;
+  font: 900 min(1.7cqw, 2.8cqh)/1.15 Arial, sans-serif;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 2px #820013;
+  white-space: nowrap;
+  color: #fffce9;
+  cursor: pointer;
+  touch-action: manipulation;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.action span { font-size: 1.2em }
+.action:focus-visible { outline: 3px solid white; outline-offset: 7px }
+.action:hover { filter: brightness(1.12) }
+.action:active { scale: .96 }
+#open { top: 84% }
+
+#movie {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 5cqh 0 0;
+  background: #02072c33;
+}
+
+video {
+  display: block;
+  width: min(92cqw, 110cqh, 900px);
+  height: auto;
+  aspect-ratio: 854/480;
+  background: black;
+  border-radius: 14px;
+  box-shadow: 0 0 0 2px #ffdf88, 0 8px 38px #000b;
+}
+
+.actions {
+  min-height: max(15cqh, 74px);
+  display: grid;
+  place-items: center;
+}
+
+#error { max-width: 90vw; font: bold 16px/1.5 system-ui; text-shadow: 0 2px 4px #020530 }
+#gift {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+           env(safe-area-inset-bottom) env(safe-area-inset-left);
+  isolation: isolate;
+  background: #101935;
+  animation: reveal .6s ease-out both;
+  outline: none;
+}
+#gift::before {
+  content: "";
+  position: absolute;
+  inset: -32px;
+  z-index: -1;
+  background: url("assets/otters.webp") center / cover;
+  filter: blur(26px) brightness(.46);
+}
+#gift img { width: 100%; height: 100%; object-fit: contain; display: block }
+
+@media (max-aspect-ratio: 1/1) {
+  main { background-image: url("assets/winter-tall.webp") }
+  .decor, .toast { font-size: min(6.7cqw, 3.3cqh) }
+  .decor { top: 14.8%; letter-spacing: .05em }
+  h1 { top: 26.5%; font-size: min(12.4cqw, 6.6cqh) }
+  .toast { top: 37% }
+  .verse { top: 45%; font-size: min(6.75cqw, 3.65cqh); line-height: 1.2 }
+  .hearts { top: 53.5%; font-size: min(5.8cqw, 3cqh) }
+  #cover .snowman { width: min(48cqw, 26cqh); bottom: 8.5% }
+  #cover .left { left: auto; right: 49% }
+  #cover .right { right: auto; left: 49% }
+  .action { font-size: min(4.35cqw, 2.55cqh); padding: .9em 1.1em }
+  #open { top: auto; bottom: max(4cqh, env(safe-area-inset-bottom) + 6px); translate: -50% 0 }
+  #movie { padding-top: 12cqh }
+  video { width: min(96cqw, 93cqh); border-radius: 8px }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .action { font-size: 3.2cqh }
+  #open { top: 86% }
+  #movie { padding: 0 }
+  video { width: 121cqh; max-width: 92cqw }
+}
+
+@keyframes shine {
+  0%, 15% { background-position: 110% 0, 0 0 }
+  65%, 100% { background-position: -30% 0, 0 0 }
+}
+@keyframes beat { 45% { transform: scale(1.13) } }
+@keyframes pulse { 50% { transform: scale(1.035); filter: brightness(1.12) } }
+@keyframes wink { 0%, 47%, 54%, 100% { opacity: 0 } 48%, 53% { opacity: 1 } }
+@keyframes reveal { from { opacity: 0; transform: scale(.96) } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::after { animation: none !important }
+}
